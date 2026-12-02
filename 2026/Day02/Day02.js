@@ -4,14 +4,16 @@ const input = readFileSync('./input.txt', 'utf-8')
     .trim()
     .split(/\r?\n/)[0]
     .split('');
-    
-const distances = new Map();
-distances.set('r', 0);
-distances.set('o', 1);
-distances.set('y', 2);
-distances.set('g', 3);
-distances.set('b', 4);
-distances.set('v', 5);
+
+const distanceArr = [
+    ['r', 0],
+    ['o', 1],
+    ['y', 2],
+    ['g', 3],
+    ['b', 4],
+    ['v', 5]
+]
+const distances = new Map(distanceArr);
 
 let curr = 0; // 'r'
 let total = 0;
