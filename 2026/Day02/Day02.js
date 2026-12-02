@@ -38,7 +38,8 @@ for (const colour of input) {
     occurrence.set(colour, (occurrence.get(colour) || 0) + 1);
 }
 
-console.log("Part 2:", 6 * (occurrence.get('r') || 1) +
+console.log("Part 2:",
+        6 * (occurrence.get('r') || 1) +
     5 + 6 * ((occurrence.get('v') || 0) - 1) +
     5 + 6 * ((occurrence.get('b') || 0) - 1) +
     5 + 6 * ((occurrence.get('g') || 0) - 1) +
