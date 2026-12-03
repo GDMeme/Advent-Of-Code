@@ -48,20 +48,19 @@ for (let i = 0; i < input.length; i++) {
     }
 }
 
-function outOfBoundsY(x, y) {
+function outOfBounds(x, y) {
     return x < 0 || x >= input[0].length || y < 0 || y >= input.length;
 }
 
 for (let i = 0; i < treeArray.length - 1; i++) {
     const currTrees = treeArray[i];
-    for (let j = 0; j < currTrees.length; j++) {
-        const currTree = currTrees[j];
+    for (const currTree of currTrees) {
         for (let k = i + 1; k < treeArray.length; k++) {
             const secondTrees = treeArray[k];
-            for (let l = 0; l < secondTrees.length; l++) { 
-                const secondTree = secondTrees[l];
+            for (const secondTree of secondTrees) { 
                 if (secondTree < currTree) continue;
                 
+                // "Normalize" the 2 points
                 const yDifference = Math.abs(k - i);
                 const xDifference = Math.abs(secondTree - currTree);
                 
@@ -93,7 +92,7 @@ for (let i = 0; i < treeArray.length - 1; i++) {
                 
                 let validSquare = true;
                 for (const [x, y] of coordinateToCheck) {
-                    if (outOfBoundsY(x, y) || input[y][x] !== '#') {
+                    if (outOfBounds(x, y) || input[y][x] !== '#') {
                         validSquare = false;
                         break;
                     }
