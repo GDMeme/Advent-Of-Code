@@ -74,8 +74,6 @@ while (frontier.length !== 0) {
             visited.add(currentNum);
             frontier.push(currentNum);
         }
-        
-        // console.log(visited.size);
     }
 }
 
