@@ -1,4 +1,5 @@
 const { readFileSync } = require('fs');
+const { exit } = require('process');
 const input = readFileSync('./input.txt', 'utf-8')
     .trim()
     .split(/\r?\n/);
@@ -29,72 +30,43 @@ for (let i = 0; i < input.length; i++) {
 }
 
 const squareDim = Math.sqrt(connectionMap.size);
-const square = Array.from({ length: 41 }, () => Array(41).fill(0));
+// None of the IDs are 0
+const square = Array.from({ length: squareDim }, () => Array(squareDim).fill(0));
 
 const corners = [...connectionMap]
     .filter(([_, value]) => value.length === 2)
     .map(([key]) => key);
 
-let startNumber = corners[0];
-let currNumber = corners[0];
-
 square[0][0] = corners[0];
+square[0][1] = connectionMap.get(corners[0])[0]; // Randomly pick one of the two neighbours
 
-// Trace the edge
-// Pick a random direction, i.e. go right, then down, then left, then up
-// TODO Fix to be line by line instead of tracing edges
-let directionIndex = 0;
-const directionArray = [[1, 0], [0, 1], [-1, 0], [0, -1]];
-let currCoordinates = [0, 0]
-let borderComplete = false;
-let visited = new Set([corners[0]]);
-let ignoreFirst = true;
-while (!borderComplete) {
-    const neighbours = connectionMap.get(currNumber);
-    for (const neighbour of neighbours) {
-        if (neighbour === startNumber) {
-            if (ignoreFirst) {
-                ignoreFirst = false;
-                continue;
+// Go line by line to fill the square
+const visited = new Set([square[0][0], square[0][1]]);
+for (let i = 0; i < square.length; i++) {
+    for (let j = 0; j < square[i].length; j++) {
+        if (square[i][j] === 0) { // Ignore starting coordinate and neighbour
+            if (i === 0) { // Look at the left neighbour rather than the top neighbour
+                const value = connectionMap.get(square[i][j - 1])
+                    .filter(e => (connectionMap.get(e).length === 3 || connectionMap.get(e).length === 2) && !visited.has(e)); // Edge or corner (at the end)
+                if (value.length !== 1) { // Sanity check
+                    console.log("Something is wrong!")
+                    exit(1);
+                }
+                square[i][j] = value[0];
+                visited.add(value[0]);
+            } else {
+                const value = connectionMap.get(square[i - 1][j])
+                    .filter(e => !visited.has(e));
+                if (value.length !== 1) { // Sanity check
+                    console.log("Something is wrong!")
+                    exit(1);
+                }
+                square[i][j] = value[0];
+                visited.add(value[0]);
             }
-            
-            borderComplete = true;
-            break;
-        }
-        
-        const numNeighbours = connectionMap.get(neighbour).length;
-        // Edge or corner
-        if ((numNeighbours === 3 || numNeighbours === 2) && !visited.has(neighbour)) {
-            const [x, y] = currCoordinates;
-            const [dx, dy] = directionArray[directionIndex];
-            square[y + dy][x + dx] = neighbour;
-            
-            currCoordinates = [x + dx, y + dy];
-            currNumber = neighbour;
-            visited.add(neighbour);
-            
-            if (numNeighbours === 2) { // Corner
-                directionIndex++;
-            }
-            break; // Should only be one edge/corner in the neighbours
         }
     }
 }
 
-console.log(printGrid(square));
-
-function printGrid(grid) {
-    // Find the longest item to determine column width
-    const maxWidth = Math.max(
-      ...grid.flat().map(cell => String(cell).length)
-    );
-  
-    const output = grid
-      .map(row => 
-        row.map(cell => String(cell).padStart(maxWidth, ' ')).join(' ')
-      )
-      .join('\n');
-  
-    console.log(output);
-  }
+console.log("Part 1:", square[20][20]);
   
