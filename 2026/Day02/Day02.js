@@ -12,7 +12,7 @@ const distanceArr = [
     ['g', 3],
     ['b', 4],
     ['v', 5]
-]
+];
 const distances = new Map(distanceArr);
 
 let curr = 0; // 'r'
