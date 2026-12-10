@@ -1,4 +1,4 @@
-export class MinHeap {
+class MinHeap {
     constructor(arr, valueFunc = e => e) {
         this.arr = [];
         this.valueFunc = valueFunc;
@@ -66,3 +66,5 @@ export class MinHeap {
         return min;
     }
 }
+
+module.exports = { MinHeap };

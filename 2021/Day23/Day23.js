@@ -1,5 +1,4 @@
-import { MinHeap } from '../utils/MinHeap';
-
+const { MinHeap } = require('../../utils/MinHeap');
 const { readFileSync } = require('fs');
 
 const input = readFileSync('./input.txt', 'utf-8').trim().split(/\r?\n/);
